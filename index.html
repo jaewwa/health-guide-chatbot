@@ -76,16 +76,16 @@
   .msg{display:flex;animation:rise .35s ease both;}
   .msg.bot{justify-content:flex-start;}
   .msg.user{justify-content:flex-end;}
-  .bubble{max-width:84%;padding:12px 15px;border-radius:16px;font-size:15px;white-space:pre-wrap;}
+  .bubble{max-width:84%;padding:12px 15px;border-radius:16px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;}
   .bot .bubble{background:var(--white);border:1px solid var(--line);border-top-left-radius:5px;box-shadow:var(--shadow);}
-  .bot .bubble a{color:var(--pine);text-decoration:underline;}
+  .bot .bubble a{color:var(--pine);text-decoration:underline;overflow-wrap:anywhere;}
   .user .bubble{background:var(--pine);color:#fff;border-top-right-radius:5px;}
 
   /* 봇 답변의 [라벨] 구획을 카드형 섹션으로 나눠서 가독성을 높인다 */
   .ans-section{background:var(--moss);border-radius:10px;padding:8px 11px;margin:0 0 7px;}
   .ans-section:last-child{margin-bottom:0;}
   .ans-label{font-size:11px;font-weight:800;color:var(--pine-deep);letter-spacing:.01em;margin-bottom:2px;}
-  .ans-content{font-size:14.5px;color:var(--ink);}
+  .ans-content{font-size:14.5px;color:var(--ink);overflow-wrap:anywhere;}
   .ans-plain{margin:0 0 7px;font-size:15px;}
   .ans-plain:last-child{margin-bottom:0;}
 
@@ -165,7 +165,7 @@
       <div class="tabs">
         <button class="tab-btn active" id="tabRoutineBtn">🗓️ 운동 루틴 설계</button>
         <button class="tab-btn" id="tabTodayBtn">💪 오늘의 운동</button>
-        <button class="tab-btn" id="tabHabitBtn">🚶 운동 습관</button>
+        <button class="tab-btn" id="tabHabitBtn">🚶 일상 속 작은 습관</button>
         <button class="tool-chip" id="locBtn">📍 내 주변 운동 시설 찾기</button>
       </div>
       <div class="header-actions">
@@ -909,7 +909,7 @@ const HELP_TEXT = `[사용법 1단계] 하루 일상을 최대한 구체적으�
 답변을 바탕으로 실제 세트·횟수·요일이 채워진 맞춤 루틴과 참고 영상을 드려요.
 [사용법 3단계] "💪 오늘의 운동" 탭에서 추천받은 루틴을 확인·수정해보세요
 어렵게 느낀 운동이나 날씨 같은 변수 상황을 설명해주시면 맞춤 대안을 제공해드려요.
-[사용법 4단계] "🚶 운동 습관" 탭에서 일상 속 작은 습관을 만들어보세요.
+[사용법 4단계] "🚶 일상 속 작은 습관" 탭에서 나만의 습관을 만들어보세요.
 '운동 루틴 설계'에서 작성한 정보를 바탕으로, 등하교·대중교통 이용처럼 일상적인 순간에 실천할 수 있는 좋은 습관을 추천해드려요.
 📍 내 주변 운동 시설 찾기 버튼을 누르면 실제 근처 장소에 있는 운동 시설을 찾아드려요.`;
 document.getElementById("helpBtn").addEventListener("click", ()=>{
