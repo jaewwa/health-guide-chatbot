@@ -44,16 +44,25 @@
   .header{
     position:sticky;top:0;z-index:20;
     background:var(--paper);
-    padding:14px 20px 12px;
+    padding:14px 16px 12px;
     border-bottom:1px solid rgba(214,224,206,.6);
     display:flex;align-items:center;justify-content:space-between;
+    gap:8px;flex-wrap:wrap;
   }
-  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;letter-spacing:-.01em;}
-  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--pine);position:relative;flex:none;}
-  .brand .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--honey);}
-  .brand small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:1px;}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;}
+  .tab-btn{
+    border:1.5px solid var(--line);background:var(--white);color:var(--muted);
+    padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+    white-space:nowrap;
+  }
+  .tab-btn.active{background:var(--pine);border-color:var(--pine);color:#fff;}
+  .header-actions{display:flex;align-items:center;gap:2px;flex:none;}
   .reset-btn{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 8px;font-family:inherit;}
   .reset-btn:hover{color:var(--pine);}
+
+  /* ---- Screens ---- */
+  .screen{flex:1;display:flex;flex-direction:column;min-height:0;}
+  .screen[hidden]{display:none;}
 
   /* ---- Scroll area ---- */
   .stream{
@@ -69,7 +78,24 @@
   .msg.user{justify-content:flex-end;}
   .bubble{max-width:84%;padding:12px 15px;border-radius:16px;font-size:15px;white-space:pre-wrap;}
   .bot .bubble{background:var(--white);border:1px solid var(--line);border-top-left-radius:5px;box-shadow:var(--shadow);}
+  .bot .bubble a{color:var(--pine);text-decoration:underline;}
   .user .bubble{background:var(--pine);color:#fff;border-top-right-radius:5px;}
+
+  /* 봇 답변의 [라벨] 구획을 카드형 섹션으로 나눠서 가독성을 높인다 */
+  .ans-section{background:var(--moss);border-radius:10px;padding:8px 11px;margin:0 0 7px;}
+  .ans-section:last-child{margin-bottom:0;}
+  .ans-label{font-size:11px;font-weight:800;color:var(--pine-deep);letter-spacing:.01em;margin-bottom:2px;}
+  .ans-content{font-size:14.5px;color:var(--ink);}
+  .ans-plain{margin:0 0 7px;font-size:15px;}
+  .ans-plain:last-child{margin-bottom:0;}
+
+  /* 채팅 흐름 안에서 바로 다음 질문 아래에 붙는 퀵메뉴 버튼 */
+  .quick-row{align-self:flex-start;display:flex;gap:8px;flex-wrap:wrap;max-width:84%;animation:rise .35s ease both;}
+  .quick-chip{
+    border:1.5px solid var(--pine);background:var(--white);color:var(--pine-deep);
+    padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+  }
+  .quick-chip:hover{background:var(--pine);color:#fff;}
 
   .typing .bubble{display:flex;align-items:center;gap:4px;padding:14px 16px;}
   .typing .tdot{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.4;animation:blink 1.2s infinite ease-in-out;}
@@ -85,7 +111,6 @@
     background:var(--paper);
     border-top:1px solid rgba(214,224,206,.6);
   }
-  .tool-row{display:flex;gap:8px;margin-bottom:8px;}
   .tool-chip{
     border:1.5px solid var(--line);background:var(--white);color:var(--pine-deep);
     padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
@@ -104,6 +129,30 @@
   .chat-send:disabled{opacity:.5;cursor:default;}
   .disclaimer{font-size:10.5px;color:var(--muted);text-align:center;margin:8px 0 4px;line-height:1.5;}
 
+  /* ---- 오늘의 운동 (Mode 2) ---- */
+  #screenToday{padding:18px;overflow-y:auto;gap:14px;}
+  .today-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);}
+  .today-status{font-weight:800;font-size:15.5px;margin-bottom:6px;}
+  .today-status.scheduled{color:var(--pine-deep);}
+  .today-status.rest{color:var(--muted);}
+  .today-exercise{font-size:14px;color:var(--ink);line-height:1.5;}
+  .today-next{font-size:13px;color:var(--muted);}
+  .today-redesign-btn{display:block;margin-top:12px;padding:6px 0;font-size:12.5px;}
+  .today-empty{font-size:14px;color:var(--muted);text-align:center;padding:10px 4px;line-height:1.6;}
+  .today-ask-label{font-size:13.5px;font-weight:700;color:var(--ink);margin:2px 0 8px;}
+  .alt-card{background:var(--honey-soft);border-radius:14px;padding:14px 16px;animation:rise .35s ease both;}
+  .alt-type{display:inline-block;font-size:11px;font-weight:800;color:var(--pine-deep);background:var(--moss);padding:3px 10px;border-radius:999px;margin-bottom:7px;}
+  .alt-original{font-size:12.5px;color:var(--muted);margin-bottom:4px;}
+  .alt-action{font-size:14.5px;color:var(--ink);font-weight:600;line-height:1.55;}
+
+  /* ---- 운동 습관 (Mode 3) ---- */
+  #screenHabit{padding:18px;overflow-y:auto;}
+  .habit-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow);}
+  .habit-card:last-child{margin-bottom:0;}
+  .habit-context{font-weight:800;font-size:14px;color:var(--pine-deep);margin-bottom:4px;}
+  .habit-tip{font-size:14px;color:var(--ink);line-height:1.5;}
+  .habit-ask{margin-top:16px;}
+
   @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;}
@@ -113,21 +162,52 @@
 <body>
   <div class="app">
     <div class="header">
-      <div class="brand">습관 코치<small>끊기지 않는 습관 연결고리 만들기</small></div>
-      <button class="reset-btn" id="resetBtn">새로 시작</button>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabRoutineBtn">🗓️ 운동 루틴 설계</button>
+        <button class="tab-btn" id="tabTodayBtn">💪 오늘의 운동</button>
+        <button class="tab-btn" id="tabHabitBtn">🚶 운동 습관</button>
+        <button class="tool-chip" id="locBtn">📍 내 주변 운동 시설 찾기</button>
+      </div>
+      <div class="header-actions">
+        <button class="reset-btn" id="helpBtn">사용법</button>
+        <button class="reset-btn" id="resetBtn">새로 시작</button>
+      </div>
     </div>
 
-    <div class="stream" id="stream"><!-- 대화가 여기 쌓입니다 --></div>
+    <div class="screen" id="screenRoutine">
+      <div class="stream" id="stream"><!-- 대화가 여기 쌓입니다 --></div>
 
-    <div class="input-bar">
-      <div class="tool-row">
-        <button class="tool-chip" id="locBtn">📍 내 주변 찾기</button>
+      <div class="input-bar">
+        <div class="input-row">
+          <textarea class="chat-input" id="chatInput" rows="1" placeholder=""></textarea>
+          <button class="chat-send" id="chatSend">전송</button>
+        </div>
+        <p class="disclaimer">의학적 진단·치료를 대신하지 않아요. 통증·부상이 있다면 전문가와 상담하세요.</p>
       </div>
-      <div class="input-row">
-        <textarea class="chat-input" id="chatInput" rows="1" placeholder="편하게 얘기해보세요 (예: 오늘 야근이라 운동 못 갈 것 같아요)"></textarea>
-        <button class="chat-send" id="chatSend">전송</button>
+    </div>
+
+    <div class="screen" id="screenToday" hidden>
+      <div class="today-card" id="todayCard"><!-- JS가 채웁니다 --></div>
+      <div class="today-ask" id="todayAskBox">
+        <p class="today-ask-label">오늘 운동하기 힘든 이유가 있나요?</p>
+        <div class="input-row">
+          <textarea class="chat-input" id="todayInput" rows="1" placeholder=""></textarea>
+          <button class="chat-send" id="todaySend">대안 받기</button>
+        </div>
       </div>
-      <p class="disclaimer">의학적 진단·치료를 대신하지 않아요. 통증·부상이 있다면 전문가와 상담하세요.</p>
+      <div id="todayResult"></div>
+    </div>
+
+    <div class="screen" id="screenHabit" hidden>
+      <div id="habitList"></div>
+      <div class="habit-ask">
+        <p class="today-ask-label">구체적인 상황을 입력해주세요 (예: 정류장에서 기다릴 때)</p>
+        <div class="input-row">
+          <textarea class="chat-input" id="habitInput" rows="1" placeholder=""></textarea>
+          <button class="chat-send" id="habitSend">습관 추천받기</button>
+        </div>
+      </div>
+      <div id="habitQueryResult"></div>
     </div>
   </div>
 
@@ -147,24 +227,36 @@ const TYPE_LABEL = { TIME:"시간부족형", ENV:"환경제약형", ENERGY:"체�
 
 const ALT_MATRIX = {
   TIME: {
-    "초보": ["방에서 유튜브 '7분 홈트' 영상 하나만 틀고 그것만 따라 하기 (7분)", "스쿼트 15개 + 플랭크 30초 · 2세트만 (3분)"],
-    "중급": ["버피 10개 + 마운틴클라이머 20개 · 3세트 인터벌 (10분)", "계단 오르내리기 5층 왕복 3회 (8분)"]
+    "초급": ["방에서 유튜브 '7분 홈트' 영상 하나만 틀고 그것만 따라 하기 (7분)", "스쿼트 15개 + 플랭크 30초 · 2세트만 (3분)"],
+    "중급": ["버피 10개 + 마운틴클라이머 20개 · 3세트 인터벌 (10분)", "계단 오르내리기 5층 왕복 3회 (8분)"],
+    "상급": ["타바타(20초 온·10초 오프) 8라운드 전신 운동 (4분)", "버피 20개 + 마운틴클라이머 30개 · 4세트 (12분)"]
   },
   ENV: {
-    "초보": ["거실에서 층간소음 없는 스트레칭 앱(다운독 등) 10분 루틴", "실내 걷기(제자리 걸음) 10분 + 종아리 스트레칭"],
-    "중급": ["스텝터치·니업·플랭크잭으로 짜는 실내 유산소 서킷 15분", "유튜브 '층간소음 없는 유산소' 검색해서 15분 루틴"]
+    "초급": ["거실에서 층간소음 없는 스트레칭 앱(다운독 등) 10분 루틴", "실내 걷기(제자리 걸음) 10분 + 종아리 스트레칭"],
+    "중급": ["스텝터치·니업·플랭크잭으로 짜는 실내 유산소 서킷 15분", "유튜브 '층간소음 없는 유산소' 검색해서 15분 루틴"],
+    "상급": ["버피·마운틴클라이머·점핑잭 실내 서킷 4라운드, 라운드당 45초 (15분)", "유튜브 '고강도 실내 인터벌' 검색해서 20분 루틴"]
   },
   ENERGY: {
-    "초보": ["폼롤러 스트레칭 10분만 하고 바로 취침", "목·어깨·햄스트링 스트레칭 5분만"],
-    "중급": ["폼롤러 스트레칭 10분만 하고 바로 취침", "가벼운 호흡 정리 + 전신 스트레칭 8분"]
+    "초급": ["폼롤러 스트레칭 10분만 하고 바로 취침", "목·어깨·햄스트링 스트레칭 5분만"],
+    "중급": ["폼롤러 스트레칭 10분만 하고 바로 취침", "가벼운 호흡 정리 + 전신 스트레칭 8분"],
+    "상급": ["가벼운 유산소 5분 + 전신 스트레칭 10분", "폼롤러 스트레칭 10분만 하고 컨디션 회복 우선"]
   }
 };
 
+// 운동 수준 판정을 여기 한 곳으로 통일한다 (예전엔 인터뷰 완료 체크용 정규식과
+// 등급 판정용 키워드가 따로 있어서 서로 다른 결과를 낼 수 있었음).
+const LEVEL_ADVANCED_KEYWORDS = ["상급","고급","선수","전문가","오래했","헬스오래","3년","4년","5년"];
+const LEVEL_INTERMEDIATE_KEYWORDS = ["중급","꾸준히","매일운동","규칙적","1년","2년"];
+const LEVEL_BEGINNER_KEYWORDS = ["초급","초보","처음","가끔","오래됐","오래전","그만뒀","쉬었","안해요","안하고","거의안","못해요","안하는","시작한지"];
+function detectLevelTier(cleanText){
+  if(LEVEL_ADVANCED_KEYWORDS.some(k=> cleanText.includes(k))) return "상급";
+  if(LEVEL_INTERMEDIATE_KEYWORDS.some(k=> cleanText.includes(k))) return "중급";
+  if(LEVEL_BEGINNER_KEYWORDS.some(k=> cleanText.includes(k))) return "초급";
+  return null;
+}
 function detectLevel(historyTexts){
-  const t = historyTexts.join(" ").replace(/\s+/g,"");
-  const advanced = ["중급","고급","꾸준히","매일운동","오래했","헬스오래","3년","5년","선수"];
-  if(advanced.some(k=> t.includes(k))) return "중급";
-  return "초보";
+  const clean = historyTexts.join(" ").replace(/\s+/g,"");
+  return detectLevelTier(clean) || "초급";
 }
 
 const altRotate = JSON.parse(localStorage.getItem("altRotate") || "{}");
@@ -185,14 +277,311 @@ function classifyExcuse(text, historyTexts){
   if(!matchedType) return null;
   const tier = detectLevel(historyTexts);
   const alt = pickAlt(matchedType, tier);
-  return { type: matchedType, alt, note: `[대안 후보] 유형: ${TYPE_LABEL[matchedType]} · 추천 대안: ${alt}` };
+  const routine = loadSavedRoutine();
+  const routineRef = routine ? `오늘 예정된 루틴: ${routine.mainExercise} · ` : "";
+  return { type: matchedType, alt, note: `[대안 후보] ${routineRef}유형: ${TYPE_LABEL[matchedType]} · 추천 대안: ${alt}` };
+}
+
+/* =========================================================
+   0-2) 루틴 템플릿 라이브러리 (자체 설계 알고리즘)
+   사용자의 운동 수준 × 선호 스타일 조합에 맞는 실제 세트/횟수/빈도
+   데이터를 룩업해서 Phase 3(루틴 설계)에 근거 자료로 넘긴다. LLM이
+   임의의 숫자를 지어내지 않고, 이 구체적인 수치를 바탕으로 설명하게 한다.
+   ========================================================= */
+const STYLE_DETECT_ORDER = [
+  ["홈트", /홈트|맨몸|집에서|혼자/],
+  ["헬스장", /헬스장|헬스|웨이트/],
+  ["러닝", /러닝|달리기|조깅|뛰는/],
+  ["걷기", /걷기|산책|워킹/],
+  ["요가", /요가|필라테스|스트레칭/]
+];
+function detectStyleCategory(historyTexts){
+  const t = historyTexts.join(" ");
+  for(const [cat, re] of STYLE_DETECT_ORDER){ if(re.test(t)) return cat; }
+  return "홈트";
+}
+
+const ROUTINE_LIBRARY = {
+  "초급": {
+    "홈트": "스쿼트 12~15개 x 3세트, 무릎 대고 푸시업 8~10개 x 3세트, 플랭크 20~30초 x 3세트 (세트 사이 60초 휴식, 주 3회)",
+    "헬스장": "고정식 스쿼트 머신 12개 x 3세트, 랫풀다운 12개 x 3세트, 체스트프레스 머신 12개 x 3세트 (세트 사이 90초 휴식, 주 2~3회)",
+    "러닝": "걷기 5분 워밍업 후 '천천히 뛰기 1분 + 걷기 2분' 8세트 반복 (총 24분, 주 2~3회)",
+    "걷기": "20분 연속 걷기부터, 팔을 크게 흔들며 빠른 걸음 (주 4~5회, 익숙해지면 30분으로)",
+    "요가": "고양이-소 자세 10회, 다운독 30초 x 3세트, 전사자세 좌우 각 20초 (주 3회)"
+  },
+  "중급": {
+    "홈트": "점프 스쿼트 15개 x 4세트, 푸시업 15개 x 4세트, 플랭크 45초 x 3세트, 버피 10개 x 3세트 (세트 사이 45초 휴식, 주 4회)",
+    "헬스장": "바벨 스쿼트 10개 x 4세트, 벤치프레스 10개 x 4세트, 데드리프트 8개 x 3세트 (세트 사이 90초 휴식, 주 3~4회)",
+    "러닝": "빠르게 뛰기 3분 + 천천히 뛰기 2분 6세트 반복 (총 30분, 주 3회)",
+    "걷기": "파워워킹 40분 또는 경사 있는 코스로 30분 (주 5회)",
+    "요가": "태양경배자세 5회, 전사자세3 좌우 각 30초, 삼각자세 좌우 각 30초 (주 4회)"
+  },
+  "상급": {
+    "홈트": "버피 20개 x 4세트, 다이아몬드 푸시업 15개 x 4세트, 플랭크 60초 x 4세트, 점핑 런지 20개 x 4세트 (세트 사이 30초 휴식, 주 5회)",
+    "헬스장": "바벨 스쿼트 8개 x 5세트(고중량), 벤치프레스 8개 x 5세트, 데드리프트 6개 x 4세트, 오버헤드프레스 8개 x 4세트 (세트 사이 2분 휴식, 주 4~5회)",
+    "러닝": "전력 질주 1분 + 조깅 1분 · 10세트 인터벌 반복 (총 40분, 주 4회)",
+    "걷기": "파워워킹 50분(언덕·계단 구간 포함), 팔 스윙 크게 (주 5~6회)",
+    "요가": "빈야사 플로우 40분, 전사자세3·까마귀자세 등 응용 동작 포함 (주 5회)"
+  }
+};
+
+// 스타일별 유튜브 검색 키워드 -> 실제 검색 URL. LLM이 링크를 지어내지 않도록
+// 코드에서 직접 만들어서 [참고 링크] 시스템 노트로 넘긴다. 수준(초급/중급/상급)은
+// 호출하는 쪽에서 앞에 붙여 검색어를 만든다.
+const VIDEO_KEYWORDS = {
+  "홈트": "홈트 전신 루틴",
+  "헬스장": "헬스장 루틴 가이드",
+  "러닝": "러닝 시작하는 법",
+  "걷기": "파워워킹 자세 걷기 운동",
+  "요가": "요가 스트레칭 루틴"
+};
+function videoQueryFor(tier, styleCategory){
+  return `${tier} ${VIDEO_KEYWORDS[styleCategory] || styleCategory + " 루틴"}`;
+}
+function youtubeSearchUrl(query){
+  return "https://www.youtube.com/results?search_query=" + encodeURIComponent(query);
+}
+
+/* =========================================================
+   0-3) 루틴 주기화(일/주/월) + 진행 상황 저장 (자체 설계 알고리즘)
+   템플릿 문구에서 "주 N회" 빈도를 파싱해 실제 요일을 배정하고, 시작일을
+   저장해서 몇 주 차인지 계산한다. 대체행동을 줄 때도 이 저장된 루틴을
+   참조해서 "오늘 예정된 루틴 대신"이라는 맥락을 만들어준다.
+   ========================================================= */
+const DAY_PATTERNS = {
+  2: ["월", "목"],
+  3: ["월", "수", "금"],
+  4: ["월", "화", "목", "금"],
+  5: ["월", "화", "수", "목", "금"]
+};
+function frequencyFromTemplate(template){
+  const m = template.match(/주\s*(\d)(?:~(\d))?회/);
+  if(!m) return 3;
+  return parseInt(m[2] || m[1], 10);
+}
+function scheduleDays(freq){
+  const f = Math.min(5, Math.max(2, freq));
+  return DAY_PATTERNS[f];
+}
+function mainExerciseOf(template){
+  let seg = template.split(",")[0].trim();
+  const openIdx = seg.indexOf("(");
+  if(openIdx !== -1 && seg.indexOf(")") === -1) seg = seg.slice(0, openIdx).trim();
+  return seg;
+}
+
+const ROUTINE_KEY = "savedRoutine";
+function loadSavedRoutine(){
+  try{ return JSON.parse(localStorage.getItem(ROUTINE_KEY) || "null"); }catch(e){ return null; }
+}
+function saveSavedRoutine(r){ localStorage.setItem(ROUTINE_KEY, JSON.stringify(r)); }
+function clearSavedRoutine(){ localStorage.removeItem(ROUTINE_KEY); }
+
+function weeksElapsed(startDateISO){
+  const start = new Date(startDateISO).getTime();
+  return Math.floor((Date.now() - start) / (7 * 24 * 60 * 60 * 1000));
+}
+// 3주 차부터 딱 한 번씩만(주가 바뀔 때마다) 강도업을 자연스럽게 제안하게 한다.
+function computeProgressNote(){
+  const routine = loadSavedRoutine();
+  if(!routine) return "";
+  const week = weeksElapsed(routine.startDate);
+  if(week >= 3 && week !== routine.lastNudgeWeek){
+    routine.lastNudgeWeek = week;
+    saveSavedRoutine(routine);
+    return `[진행 상황] 루틴 시작 ${week}주 차예요. 꾸준히 하고 있다면 자연스럽게 세트나 횟수를 살짝 늘려서 강도를 한 단계 올리자고 제안해라. 억지로 강조하지 말고 짧게만 언급해라.`;
+  }
+  return "";
+}
+
+/* =========================================================
+   0-1b) 생활 패턴 위험 분석기 (자체 설계 알고리즘)
+   사용자가 처음 적어주는 하루 일상 서술(예: "9시~13시 수업, 점심 안 먹음")에서
+   규칙 기반으로 잠재적 문제를 감지해, Phase 1→2 전환 전에 한 번 짚어준다.
+   ========================================================= */
+const LIFESTYLE_RISK_RULES = [
+  { re: /점심.{0,3}(안먹|거르|굶)/, risk: "점심을 거르면 오후에 혈당과 집중력이 급격히 떨어지기 쉬워요" },
+  { re: /아침.{0,3}(안먹|거르|굶)/, risk: "아침을 거르면 오전 활동 에너지가 부족해지기 쉬워요" },
+  { re: /(저녁|퇴근).{0,8}(쭉쉬|계속쉬|그냥쉬|누워|폰만|휴대폰)/, risk: "저녁 이후 계속 앉아만 있으면 활동량이 급격히 줄어 대사가 느려질 수 있어요" },
+  { re: /(수업|근무|업무|공부).{0,15}(수업|근무|업무|공부)/, risk: "장시간 앉아서 수업·근무가 이어지면 허리와 어깨 근육이 굳기 쉬워요" },
+  { re: /(야근|늦게끝나|밤늦게)/, risk: "야근이 잦으면 규칙적인 운동 시간을 확보하기 어려워질 수 있어요" },
+  { re: /(늦게자|밤새|불규칙)/, risk: "수면 패턴이 불규칙하면 회복이 늦어져 운동 효과가 떨어질 수 있어요" }
+];
+function detectLifestyleRisks(text){
+  const clean = text.replace(/\s+/g,"");
+  const matched = [];
+  for(const rule of LIFESTYLE_RISK_RULES){
+    if(rule.re.test(clean)) matched.push(rule.risk);
+    if(matched.length >= 2) break;
+  }
+  return matched;
+}
+
+const LIFESTYLE_TEXT_KEY = "lifestyleText";
+function loadLifestyleText(){ return localStorage.getItem(LIFESTYLE_TEXT_KEY) || ""; }
+function saveLifestyleText(t){ localStorage.setItem(LIFESTYLE_TEXT_KEY, t); }
+function clearLifestyleText(){ localStorage.removeItem(LIFESTYLE_TEXT_KEY); }
+
+/* =========================================================
+   0-1c) 운동 습관 팁 매처 (자체 설계 알고리즘)
+   사용자가 적어준 하루 일상 서술(생활패턴 분석에 쓴 그 문장)에서 등장하는
+   이동수단·활동 맥락을 감지해, 그 상황에 바로 쓸 수 있는 짧은 습관 행동을
+   매칭한다. 새로 물어보지 않고 이미 받은 정보를 재활용한다.
+   ========================================================= */
+const MICRO_HABIT_RULES = [
+  { re: /버스|지하철|정류장|대중교통/, context: "🚌 버스·지하철 기다릴 때", tip: "발뒤꿈치를 들었다 내리기 20회, 종아리 스트레칭" },
+  { re: /등교|통학|출근|퇴근|걸어서|도보/, context: "🚶 걸어서 이동할 때", tip: "평소보다 보폭을 크게 하고 배에 힘을 주고 걷기만 해도 코어 운동이 돼요" },
+  { re: /수업|근무|업무|공부/, context: "🪑 수업·근무 쉬는 시간", tip: "자리에서 일어나 목을 좌우로 기울이고 어깨를 10회 돌려보세요" },
+  { re: /계단|엘리베이터/, context: "🏢 계단 이용할 때", tip: "2~3층 이하는 엘리베이터 대신 계단으로 오르내리기" },
+  { re: /점심|저녁|아침|식사/, context: "🍚 식사 후", tip: "10분 정도 가볍게 걸으면 소화와 혈당 조절에 도움이 돼요" },
+  { re: /자기전|잠자리|씻고|취침/, context: "🛏 자기 전", tip: "침대에서 다리 들어올리기 10회, 목·어깨 스트레칭 5분" }
+];
+const DEFAULT_MICRO_HABITS = [
+  { context: "🪑 앉아있는 시간이 길 때", tip: "1시간마다 한 번씩 일어나서 목·어깨를 가볍게 풀어주세요" },
+  { context: "🚶 이동할 때", tip: "가능하면 한 정거장 먼저 내려서 걸어보세요" }
+];
+function matchMicroHabits(text){
+  const clean = text.replace(/\s+/g,"");
+  const matched = [];
+  for(const rule of MICRO_HABIT_RULES){
+    if(rule.re.test(clean)) matched.push({ context: rule.context, tip: rule.tip });
+  }
+  return matched;
+}
+function detectMicroHabits(text){
+  const matched = matchMicroHabits(text);
+  return matched.length ? matched : DEFAULT_MICRO_HABITS;
+}
+
+/* =========================================================
+   0-1) Phase Tracker (자체 설계 알고리즘)
+   대화 흐름을 LLM의 즉흥 판단에 맡기지 않고, 사용자 메시지에서
+   프로필 항목이 채워졌는지 규칙 기반으로 감지해 Phase 1→2→3을
+   결정론적으로 강제 전환한다. LLM은 각 턴에 지정된 Phase의 내용만 채운다.
+   ========================================================= */
+const FIELD_LABEL = {
+  routine: "생활 패턴(운동 가능 시간)", level: "운동 수준", style: "선호 스타일"
+};
+const PHASE_FIELDS = Object.keys(FIELD_LABEL);
+const MAX_INTERVIEW_TURNS = 3;
+
+const FIELD_DETECTORS = {
+  routine: t => /출근|퇴근|아침|점심|저녁|식사|끼니|여가|주말|쉬는날|야근|수업|기상|일어나/.test(t),
+  level: t => detectLevelTier(t.replace(/\s+/g,"")) !== null,
+  style: t => /영상|홈트|헬스장|러닝|걷기|요가|필라테스|혼자|같이|좋아해요|선호/.test(t)
+};
+
+const PHASE_KEY = "coachPhaseState";
+function loadPhaseState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(PHASE_KEY) || "null");
+    if(saved && saved.phase) return saved;
+  }catch(e){}
+  return { phase: "interview", turnCount: 0, signals: Object.fromEntries(PHASE_FIELDS.map(f=>[f,false])) };
+}
+function savePhaseState(){ localStorage.setItem(PHASE_KEY, JSON.stringify(phaseState)); }
+let phaseState = loadPhaseState();
+
+function computePhaseNote(text, userTexts){
+  const routineJustDetected = phaseState.phase === "interview" && !phaseState.signals.routine && FIELD_DETECTORS.routine(text);
+  for(const f of PHASE_FIELDS){
+    if(!phaseState.signals[f] && FIELD_DETECTORS[f](text)) phaseState.signals[f] = true;
+  }
+
+  let riskNote = "";
+  if(routineJustDetected){
+    saveLifestyleText(text);
+    const risks = detectLifestyleRisks(text);
+    if(risks.length){
+      riskNote = `[생활패턴 분석] 감지된 문제: ${risks.join(" / ")}. 이번 답변 맨 앞에서 이 중 1~2개만 짧고 다정한 걱정 톤으로 짚어준 뒤, 바로 이어서 다음 질문으로 넘어가라. 겁주지 말 것.`;
+    }
+  }
+
+  let note = "";
+  if(phaseState.phase === "interview"){
+    phaseState.turnCount++;
+    const missing = PHASE_FIELDS.filter(f=>!phaseState.signals[f]);
+    if(missing.length === 0 || phaseState.turnCount >= MAX_INTERVIEW_TURNS){
+      phaseState.phase = "routine";
+      const tier = detectLevel(userTexts);
+      const styleCategory = detectStyleCategory(userTexts);
+      const template = ROUTINE_LIBRARY[tier][styleCategory];
+      const freq = frequencyFromTemplate(template);
+      const days = scheduleDays(freq);
+      const mainExercise = mainExerciseOf(template);
+      saveSavedRoutine({ tier, styleCategory, template, mainExercise, days, freq, startDate: new Date().toISOString().slice(0,10), lastNudgeWeek: -1 });
+      const videoQuery = videoQueryFor(tier, styleCategory);
+      const videoUrl = youtubeSearchUrl(videoQuery);
+      // 숫자·링크는 모델이 지어낼 위험이 있으니 LLM한테 맡기지 않고, 답변을 받은 뒤
+      // 코드에서 정확한 정보를 그대로 덧붙인다 (handleSend에서 pendingRoutineAppend 사용).
+      pendingRoutineAppend = `\n\n[오늘의 정확한 루틴]\n📅 ${days.join("/")}요일 · 주 ${freq}회\n${template}\n\n[참고 영상]\n${videoQuery} → ${videoUrl}`;
+      note = `[진행 단계] Phase 2로 전환해라. 질문은 멈추고, 위험 경고 없이 아래 형식을 그대로 따라서 항목마다 줄을 바꿔 정갈하게 답해라. 문장을 죽 이어 쓰지 말고 각 항목은 1~2문장으로 짧게 끊어라. 두 메시지로 나누지 말고 한 번에 다 담아라.\n[왜 이 루틴이에요] 파악된 생활 패턴·운동 수준·선호 스타일을 근거로 왜 이 루틴을 골랐는지 1문장\n[꾸준히 하면] 이 루틴을 계속했을 때 예방/개선되는 구체적인 긍정 효과 1문장 (기초대사량, 근손실 방지, 스트레스 해소 등 실제로 해당하는 것)\n[메인 루틴] 정확한 운동 종류·횟수·세트 수·요일은 네가 적지 마라 — 이 답변 뒤에 시스템이 자동으로 정확한 정보를 붙여준다. 너는 "이번 주 루틴은 아래에 정리해드릴게요" 정도로 1문장만 짧게 써라.\n[위치·환경] [주변 장소] 노트가 있으면 그 실제 장소명 활용, 없으면 일반 안내 + 📍 내 주변 찾기 버튼 언급\n[서브 도구] 관련 앱 이름만 추천해라(예: 런데이, 플랭크 타이머). 유튜브 링크는 절대 네가 적지 마라 — 이것도 답변 뒤에 자동으로 붙는다. "관련 영상도 아래에 링크로 드릴게요" 정도로만 짧게 언급해라.`;
+    } else if(missing.length === 1 && missing[0] === "style"){
+      note = `[진행 단계] 아직 Phase 1(정보 수집)이다. 이제 [선호 스타일]만 물어보면 된다. 화면에 선택 버튼(홈트레이닝/헬스장/야외)이 이미 떠 있으니 너는 옵션을 나열하지 말고 "선호하는 운동 방식이 뭐예요?" 정도로 짧게만 물어봐라.`;
+    } else if(missing.length === 1 && missing[0] === "level"){
+      note = `[진행 단계] 아직 Phase 1(정보 수집)이다. 이제 [운동 수준]만 물어보면 된다. 화면에 선택 버튼(초급/중급/상급)이 이미 떠 있으니 너는 옵션을 나열하지 말고 "운동 수준은 어느 정도세요?" 정도로 짧게만 물어봐라.`;
+    } else {
+      note = `[진행 단계] 아직 Phase 1(정보 수집)이다. 부족한 항목: ${missing.map(f=>FIELD_LABEL[f]).join(", ")}. 이번 턴엔 그중 1~2개만 자연스럽게 물어봐라. 절대 루틴으로 넘어가지 마라.`;
+    }
+  } else if(phaseState.phase === "routine"){
+    phaseState.phase = "chat";
+    note = "[진행 단계] Phase 3으로 전환해라. 지금은 사용자가 막 시작하려는 시점이니 짧게 응원하고 격려만 해라. 대체 행동 예시를 미리 늘어놓지 말고, \"혹시 오늘 못 하게 되면 편하게 말해줘요\" 정도로 안전망이 있다는 것만 한 문장으로 짧게 언급해라. 사용자가 실제로 못 하겠다고 말하면 그때 구체적인 대안을 제시해라.";
+  }
+  savePhaseState();
+  return [riskNote, note].filter(Boolean).join("\n");
+}
+function resetPhaseState(){
+  phaseState = { phase: "interview", turnCount: 0, signals: Object.fromEntries(PHASE_FIELDS.map(f=>[f,false])) };
+  savePhaseState();
+  clearSavedRoutine();
+  clearLifestyleText();
+}
+
+function updatePlaceholder(){
+  const input = document.getElementById("chatInput");
+  input.placeholder = "";
+}
+
+// 운동 수준·선호 스타일은 자유 서술 대신 원탭으로도 답할 수 있게 퀵메뉴 버튼을 보여준다.
+const LEVEL_QUICK = [
+  { label: "초급", text: "초급이에요" },
+  { label: "중급", text: "중급이에요" },
+  { label: "상급", text: "상급이에요" }
+];
+const STYLE_QUICK = [
+  { label: "홈트레이닝", text: "홈트레이닝 좋아해요" },
+  { label: "헬스장", text: "헬스장 좋아해요" },
+  { label: "야외", text: "야외에서 걷기 좋아해요" }
+];
+// 퀵메뉴는 입력창 툴바가 아니라 채팅 흐름 안에서, 방금 온 봇 질문 바로 아래에 붙는다.
+let quickRowEl = null;
+function renderQuickMenu(items){
+  if(quickRowEl){ quickRowEl.remove(); quickRowEl = null; }
+  if(!items) return;
+  quickRowEl = el(`<div class="quick-row"></div>`);
+  quickRowEl.innerHTML = items.map(it => `<button class="quick-chip" data-text="${escapeHtml(it.text)}">${escapeHtml(it.label)}</button>`).join("");
+  stream.appendChild(quickRowEl);
+  quickRowEl.querySelectorAll(".quick-chip").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.getElementById("chatInput").value = btn.dataset.text;
+      handleSend();
+    });
+  });
+  scrollDown();
+}
+function updateQuickMenu(){
+  // 아직 [생활 패턴]도 안 나왔으면 레벨/스타일을 물을 차례가 아니니 아무것도 띄우지 않는다.
+  if(phaseState.phase !== "interview" || !phaseState.signals.routine){ renderQuickMenu(null); return; }
+  if(!phaseState.signals.level){ renderQuickMenu(LEVEL_QUICK); return; }
+  if(!phaseState.signals.style){ renderQuickMenu(STYLE_QUICK); return; }
+  renderQuickMenu(null);
 }
 
 /* =========================================================
    1) 대화 상태: localStorage에 히스토리를 저장해서 새로고침해도 이어진다
    ========================================================= */
 const STORAGE_KEY = "coachHistory";
-const OPENING_MESSAGE = "안녕하세요! 저는 오늘부터 당신의 습관 코치예요 💪 완벽하게 하는 것보다, 어떤 상황에서도 끊기지 않는 게 목표예요.\n편하게 얘기해봐요 — 나이랑 하시는 일, 요즘 출퇴근·식사 시간대 같은 거부터 편하게 알려주실래요? 🙂";
+const OPENING_MESSAGE = "생활 패턴을 토대로 알맞은 운동 루틴을 만들어드려요. 사용 방법은 위 [사용법]을 참고해주세요 🙂";
 
 let history = loadHistory();
 
@@ -212,18 +601,54 @@ function el(html){ const t=document.createElement("template"); t.innerHTML=html.
 function scrollDown(){ requestAnimationFrame(()=> stream.scrollTop = stream.scrollHeight ); }
 function escapeHtml(s){ return s.replace(/[&<>]/g, c=> ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
 
+function linkify(s){
+  return s.replace(/(https?:\/\/[^\s<]+)/g, url => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`);
+}
+
+// 봇 답변을 깔끔하게 보이도록 다듬는다: 줄 맨 앞의 "[라벨]" 형식은 별도 카드
+// 섹션으로 분리해서 항목별로 한눈에 들어오게 하고, URL은 클릭 가능한 링크로 바꾼다.
+function formatBotHtml(text){
+  const lines = escapeHtml(text).split("\n");
+  let html = "";
+  let curLabel = null, curContent = [];
+  function flush(){
+    if(curLabel !== null){
+      html += `<div class="ans-section"><div class="ans-label">${curLabel}</div><div class="ans-content">${curContent.join("<br>")}</div></div>`;
+    } else if(curContent.some(l=>l !== "")){
+      html += `<p class="ans-plain">${curContent.join("<br>")}</p>`;
+    }
+    curContent = [];
+  }
+  for(const rawLine of lines){
+    const m = rawLine.match(/^\[([^\]]+)\]\s*(.*)$/);
+    if(m){
+      flush();
+      curLabel = m[1];
+      curContent = m[2] ? [linkify(m[2])] : [];
+    } else if(rawLine.trim() === ""){
+      if(curContent.length) curContent.push("");
+    } else {
+      curContent.push(linkify(rawLine));
+    }
+  }
+  flush();
+  return html;
+}
+
 function renderAll(){
   stream.innerHTML = "";
   history.forEach(turn=>{
     const cls = turn.role === "model" ? "bot" : "user";
-    stream.appendChild(el(`<div class="msg ${cls}"><div class="bubble">${escapeHtml(turn.text)}</div></div>`));
+    const html = turn.role === "model" ? formatBotHtml(turn.text) : escapeHtml(turn.text);
+    stream.appendChild(el(`<div class="msg ${cls}"><div class="bubble">${html}</div></div>`));
   });
   scrollDown();
 }
 
 function addBubble(role, text){
   const cls = role === "model" ? "bot" : "user";
-  stream.appendChild(el(`<div class="msg ${cls}"><div class="bubble">${escapeHtml(text)}</div></div>`));
+  const html = role === "model" ? formatBotHtml(text) : escapeHtml(text);
+  stream.appendChild(el(`<div class="msg ${cls}"><div class="bubble">${html}</div></div>`));
   scrollDown();
 }
 
@@ -243,12 +668,15 @@ function hideTyping(){
 }
 
 renderAll();
+updatePlaceholder();
+updateQuickMenu();
 
 /* =========================================================
-   2) 서버 통신: Cloudflare Worker(무료) + Gemini 무료 티어
+   2) 서버 통신: Cloudflare Worker(무료) + Workers AI
    ========================================================= */
 const AI_ENDPOINT = "https://health-guide-ai.comasdfgh79.workers.dev";
 let pendingNote = ""; // 위치 검색 결과 등 다음 요청에 한 번 실어 보낼 참고 정보
+let pendingRoutineAppend = ""; // 루틴 완성 턴에 정확한 루틴/링크를 답변 뒤에 덧붙이기 위한 버퍼
 
 async function askAI(sendHistory, note){
   const controller = new AbortController();
@@ -270,9 +698,12 @@ async function askAI(sendHistory, note){
   }
 }
 
-function fallbackReply(excuseMatch){
+function fallbackReply(excuseMatch, routineAppend){
   if(excuseMatch){
     return `아, 그렇군요. 그럼 이렇게 해봐요 👉 [${TYPE_LABEL[excuseMatch.type]}] ${excuseMatch.alt}. 오늘은 이것만 해도 습관 연결고리는 안 끊겨요 🙂`;
+  }
+  if(routineAppend){
+    return `지금 서버 연결이 잠시 불안정해서 설명은 짧게 드릴게요.${routineAppend}`;
   }
   return "지금 서버 연결이 잠시 불안정하네요 😅 조금 있다가 다시 한 번 보내주실래요?";
 }
@@ -286,13 +717,23 @@ async function handleSend(){
 
   history.push({ role:"user", text });
   addBubble("user", text);
+  renderQuickMenu(null); // 이전 턴 퀵버튼은 이번 턴에 더 이상 유효하지 않으니 바로 치운다
   saveHistory();
 
   const userTexts = history.filter(t=> t.role==="user").map(t=> t.text);
-  const excuseMatch = classifyExcuse(text, userTexts);
+  // 대체행동 매트릭스와 진행상황(강도업) 노트는 인터뷰/루틴 설계 단계에서는 오작동하니 자유 대화 단계에서만 검사한다.
+  const wasChatPhase = phaseState.phase === "chat";
+  const excuseMatch = wasChatPhase ? classifyExcuse(text, userTexts) : null;
+  const progressNote = wasChatPhase ? computeProgressNote() : "";
+  const phaseNote = computePhaseNote(text, userTexts);
+  updatePlaceholder();
 
-  let note = excuseMatch ? excuseMatch.note : "";
+  let note = [phaseNote, excuseMatch ? excuseMatch.note : "", progressNote].filter(Boolean).join("\n");
   if(pendingNote){ note = note ? `${note}\n${pendingNote}` : pendingNote; pendingNote = ""; }
+
+  // 이번 턴에 루틴이 막 완성됐다면, 정확한 루틴/링크는 모델 응답과 별개로 반드시 붙인다.
+  const routineAppend = pendingRoutineAppend;
+  pendingRoutineAppend = "";
 
   document.getElementById("chatSend").disabled = true;
   showTyping();
@@ -300,13 +741,15 @@ async function handleSend(){
   let answer;
   try{
     answer = await askAI(history.slice(-20), note);
+    if(routineAppend) answer += routineAppend;
   }catch(e){
-    answer = fallbackReply(excuseMatch);
+    answer = fallbackReply(excuseMatch, routineAppend);
   }
 
   hideTyping();
   history.push({ role:"model", text: answer });
   addBubble("model", answer);
+  updateQuickMenu();
   saveHistory();
   document.getElementById("chatSend").disabled = false;
   input.focus();
@@ -327,8 +770,151 @@ document.getElementById("chatSend").addEventListener("click", handleSend);
 document.getElementById("resetBtn").addEventListener("click", ()=>{
   if(!confirm("대화를 처음부터 다시 시작할까요?")) return;
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(PHASE_KEY);
   history = loadHistory();
+  resetPhaseState();
   renderAll();
+  updatePlaceholder();
+  updateQuickMenu();
+  document.getElementById("todayResult").innerHTML = "";
+  document.getElementById("habitQueryResult").innerHTML = "";
+  if(!document.getElementById("screenToday").hidden) renderTodayScreen();
+  if(!document.getElementById("screenHabit").hidden) renderHabitScreen();
+});
+
+/* =========================================================
+   2-2) 오늘의 운동 (Mode 2): 저장된 루틴을 바탕으로 오늘 예정된 운동을
+   보여주고, 상황상 못 하겠다는 이유를 물어 Zero-Failure Alternative
+   Matrix로 즉시 대안을 준다. 별도 탭이라 신뢰성이 중요하므로 LLM 없이
+   전부 결정론적으로 계산해서 보여준다.
+   ========================================================= */
+const WEEKDAY_KR = ["일","월","화","수","목","금","토"];
+function todayLabel(){ return WEEKDAY_KR[new Date().getDay()]; }
+function nextScheduledDay(days){
+  const order = ["월","화","수","목","금","토","일"];
+  const todayIdx = order.indexOf(todayLabel());
+  for(let i=1;i<=7;i++){
+    const cand = order[(todayIdx+i)%7];
+    if(days.includes(cand)) return cand;
+  }
+  return days[0];
+}
+
+function renderTodayScreen(){
+  const card = document.getElementById("todayCard");
+  const askBox = document.getElementById("todayAskBox");
+  const routine = loadSavedRoutine();
+  if(!routine){
+    card.innerHTML = `<p class="today-empty">아직 루틴이 없어요.<br>[🗓️ 운동 루틴 설계] 탭에서 먼저 대화를 완료해주세요.</p>`;
+    askBox.hidden = true;
+    return;
+  }
+  askBox.hidden = false;
+  const label = todayLabel();
+  const redesignBtnHtml = `<button class="reset-btn today-redesign-btn" id="redesignBtn">🔄 루틴 다시 설계하기</button>`;
+  if(routine.days.includes(label)){
+    card.innerHTML = `<div class="today-status scheduled">오늘(${label}요일)은 운동 예정일이에요</div><div class="today-exercise">${escapeHtml(routine.template)}</div>${redesignBtnHtml}`;
+  } else {
+    const next = nextScheduledDay(routine.days);
+    card.innerHTML = `<div class="today-status rest">오늘(${label}요일)은 쉬는 날이에요</div><div class="today-next">다음 예정일: ${next}요일</div>${redesignBtnHtml}`;
+  }
+  document.getElementById("redesignBtn").addEventListener("click", redesignRoutine);
+}
+
+function redesignRoutine(){
+  if(!confirm("루틴을 다시 설계할까요? 다음 대화부터 새로 인터뷰를 시작해요.")) return;
+  resetPhaseState();
+  showTab("routine");
+  addBubble("model", "새로 루틴을 설계해볼게요. 하루 일상을 다시 적어주세요 🙂");
+  saveHistory();
+  updatePlaceholder();
+  updateQuickMenu();
+}
+
+function handleTodayAsk(){
+  const input = document.getElementById("todayInput");
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = "";
+  const routine = loadSavedRoutine();
+  const userTexts = history.filter(t=> t.role==="user").map(t=> t.text);
+  const match = classifyExcuse(text, userTexts);
+  const resultBox = document.getElementById("todayResult");
+  if(match){
+    resultBox.innerHTML = `<div class="alt-card">
+      <div class="alt-type">${TYPE_LABEL[match.type]}</div>
+      ${routine ? `<div class="alt-original">오늘 예정이었던 '${escapeHtml(routine.mainExercise)}' 대신</div>` : ""}
+      <div class="alt-action">${escapeHtml(match.alt)}</div>
+    </div>`;
+  } else {
+    resultBox.innerHTML = `<div class="alt-card">
+      <div class="alt-action">구체적인 이유(예: 시간없어요·피곤해요·비 와요)를 알려주시면 더 정확한 대안을 드릴 수 있어요. 일단 오늘은 5분 스트레칭만이라도 해보세요.</div>
+    </div>`;
+  }
+}
+document.getElementById("todaySend").addEventListener("click", handleTodayAsk);
+document.getElementById("todayInput").addEventListener("keydown", e=>{
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); handleTodayAsk(); }
+});
+
+function habitCardsHtml(habits){
+  return habits.map(h => `<div class="habit-card"><div class="habit-context">${escapeHtml(h.context)}</div><div class="habit-tip">${escapeHtml(h.tip)}</div></div>`).join("");
+}
+function renderHabitScreen(){
+  const container = document.getElementById("habitList");
+  const text = loadLifestyleText();
+  if(!text){
+    container.innerHTML = `<p class="today-empty">아직 일상 정보가 없어요.<br>[🗓️ 운동 루틴 설계] 탭에서 하루 일상을 먼저 적어주세요.</p>`;
+    return;
+  }
+  container.innerHTML = habitCardsHtml(detectMicroHabits(text));
+}
+
+function handleHabitAsk(){
+  const input = document.getElementById("habitInput");
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = "";
+  const matched = matchMicroHabits(text);
+  const resultBox = document.getElementById("habitQueryResult");
+  if(matched.length){
+    resultBox.innerHTML = habitCardsHtml(matched);
+  } else {
+    resultBox.innerHTML = `<p class="today-empty">아직 이 상황에 대한 정보가 없어요.<br>버스·지하철, 계단, 식사, 수업·근무, 자기 전 같은 상황을 적어보세요.</p>`;
+  }
+}
+document.getElementById("habitSend").addEventListener("click", handleHabitAsk);
+document.getElementById("habitInput").addEventListener("keydown", e=>{
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); handleHabitAsk(); }
+});
+
+function showTab(tab){
+  document.getElementById("screenRoutine").hidden = tab !== "routine";
+  document.getElementById("screenToday").hidden = tab !== "today";
+  document.getElementById("screenHabit").hidden = tab !== "habit";
+  document.getElementById("tabRoutineBtn").classList.toggle("active", tab === "routine");
+  document.getElementById("tabTodayBtn").classList.toggle("active", tab === "today");
+  document.getElementById("tabHabitBtn").classList.toggle("active", tab === "habit");
+  if(tab === "today") renderTodayScreen();
+  if(tab === "habit") renderHabitScreen();
+}
+document.getElementById("tabRoutineBtn").addEventListener("click", ()=> showTab("routine"));
+document.getElementById("tabTodayBtn").addEventListener("click", ()=> showTab("today"));
+document.getElementById("tabHabitBtn").addEventListener("click", ()=> showTab("habit"));
+
+const HELP_TEXT = `[사용법 1단계] 하루 일상을 최대한 구체적으로 적어주세요
+생활 패턴을 분석하여 발생할 수 있는 문제점과 운동 루틴을 제공합니다.
+예: "24살 대학생이고 6시 기상, 7시 아침식사, 9시~13시 수업(점심 안 먹음), 15시~17시 수업, 끝나고 저녁 먹고 쭉 쉬어요"
+[사용법 2단계] 운동 가능한 시간대·운동 수준·선호하는 운동 방식을 적어주세요.
+답변을 바탕으로 실제 세트·횟수·요일이 채워진 맞춤 루틴과 참고 영상을 드려요.
+[사용법 3단계] "💪 오늘의 운동" 탭에서 추천받은 루틴을 확인·수정해보세요
+어렵게 느낀 운동이나 날씨 같은 변수 상황을 설명해주시면 맞춤 대안을 제공해드려요.
+[사용법 4단계] "🚶 운동 습관" 탭에서 일상 속 작은 습관을 만들어보세요.
+'운동 루틴 설계'에서 작성한 정보를 바탕으로, 등하교·대중교통 이용처럼 일상적인 순간에 실천할 수 있는 좋은 습관을 추천해드려요.
+📍 내 주변 운동 시설 찾기 버튼을 누르면 실제 근처 장소에 있는 운동 시설을 찾아드려요.`;
+document.getElementById("helpBtn").addEventListener("click", ()=>{
+  showTab("routine");
+  addBubble("model", HELP_TEXT);
 });
 
 /* =========================================================
